@@ -50,6 +50,22 @@
       <stop offset="50%" stop-color="#FDBA74" stop-opacity="0.95" />
       <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
     </linearGradient>
+
+    <linearGradient id="meteorAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF7ED" stop-opacity="1" />
+      <stop offset="28%" stop-color="#F97316" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="meteorSky" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F0F9FF" stop-opacity="1" />
+      <stop offset="28%" stop-color="#38BDF8" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="meteorGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FEFCE8" stop-opacity="1" />
+      <stop offset="28%" stop-color="#FACC15" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#FACC15" stop-opacity="0" />
+    </linearGradient>
   </defs>
 
   <g clip-path="url(#heroClip)">
@@ -64,6 +80,59 @@
     <rect x="-180" y="57.5" width="180" height="1.5" fill="url(#sweepGrad)">
       <animate attributeName="x" from="-180" to="920" dur="5.2s" repeatCount="indefinite" />
     </rect>
+
+    <!-- Animated Meteor Shower -->
+    <g>
+      <!-- Meteor 1 (Amber) -->
+      <g opacity="0">
+        <g transform="rotate(-32)">
+          <line x1="0" y1="0" x2="96" y2="0" stroke="url(#meteorAmber)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="0" cy="0" r="1.8" fill="#FFF7ED" />
+        </g>
+        <animateTransform attributeName="transform" type="translate" values="360,-20; 40,180" dur="3.4s" begin="0s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.95;0.85;0" keyTimes="0;0.15;0.75;1" dur="3.4s" begin="0s" repeatCount="indefinite" />
+      </g>
+
+      <!-- Meteor 2 (CRT Sky) -->
+      <g opacity="0">
+        <g transform="rotate(-32)">
+          <line x1="0" y1="0" x2="112" y2="0" stroke="url(#meteorSky)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="0" cy="0" r="1.9" fill="#F0F9FF" />
+        </g>
+        <animateTransform attributeName="transform" type="translate" values="640,-30; 320,170" dur="4.1s" begin="0.9s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.9;0.8;0" keyTimes="0;0.15;0.75;1" dur="4.1s" begin="0.9s" repeatCount="indefinite" />
+      </g>
+
+      <!-- Meteor 3 (Gold) -->
+      <g opacity="0">
+        <g transform="rotate(-32)">
+          <line x1="0" y1="0" x2="82" y2="0" stroke="url(#meteorGold)" stroke-width="1.6" stroke-linecap="round" />
+          <circle cx="0" cy="0" r="1.5" fill="#FEFCE8" />
+        </g>
+        <animateTransform attributeName="transform" type="translate" values="860,10; 540,210" dur="3.7s" begin="1.7s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.95;0.8;0" keyTimes="0;0.15;0.75;1" dur="3.7s" begin="1.7s" repeatCount="indefinite" />
+      </g>
+
+      <!-- Meteor 4 (CRT Sky - Upper Right) -->
+      <g opacity="0">
+        <g transform="rotate(-32)">
+          <line x1="0" y1="0" x2="76" y2="0" stroke="url(#meteorSky)" stroke-width="1.5" stroke-linecap="round" />
+          <circle cx="0" cy="0" r="1.4" fill="#F0F9FF" />
+        </g>
+        <animateTransform attributeName="transform" type="translate" values="920,60; 600,260" dur="3.2s" begin="2.4s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.85;0.75;0" keyTimes="0;0.15;0.75;1" dur="3.2s" begin="2.4s" repeatCount="indefinite" />
+      </g>
+
+      <!-- Meteor 5 (Amber - Mid) -->
+      <g opacity="0">
+        <g transform="rotate(-32)">
+          <line x1="0" y1="0" x2="88" y2="0" stroke="url(#meteorAmber)" stroke-width="1.7" stroke-linecap="round" />
+          <circle cx="0" cy="0" r="1.6" fill="#FFF7ED" />
+        </g>
+        <animateTransform attributeName="transform" type="translate" values="510,-10; 190,190" dur="4.4s" begin="3.0s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0;0.9;0.8;0" keyTimes="0;0.15;0.75;1" dur="4.4s" begin="3.0s" repeatCount="indefinite" />
+      </g>
+    </g>
   </g>
 
   <rect x="1" y="1" width="898" height="244" rx="16" stroke="url(#borderGrad)" stroke-width="1.2" />
