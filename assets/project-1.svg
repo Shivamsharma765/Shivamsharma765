@@ -36,7 +36,7 @@
 
   <!-- Description -->
   <text id="proj-1-desc-1" x="24" y="76" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">Scam Detection &amp; Intelligence Extraction system</text>
-  <text id="proj-1-desc-2" x="24" y="96" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">built with modular TypeScript agent pipelines.</text>
+  <text id="proj-1-desc-2" x="24" y="96" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">built with modular TypeScript AI agent...</text>
 
   <!-- Footer Pills -->
   <circle cx="29" cy="133" r="4" fill="#F97316" />
