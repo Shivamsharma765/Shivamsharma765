@@ -38,7 +38,7 @@
   <g>
     <rect x="24" y="54" width="190" height="50" rx="10" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.08" />
     <text x="36" y="72" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8">COMMITS (1Y)</text>
-    <text id="stat-commits" x="36" y="94" fill="#FDBA74" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="19" font-weight="700">45</text>
+    <text id="stat-commits" x="36" y="94" fill="#FDBA74" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="19" font-weight="700">38</text>
 
     <rect x="226" y="54" width="190" height="50" rx="10" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.08" />
     <text x="238" y="72" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8">STARS EARNED</text>
@@ -46,11 +46,11 @@
 
     <rect x="24" y="112" width="190" height="50" rx="10" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.08" />
     <text x="36" y="130" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8">PULL REQUESTS</text>
-    <text id="stat-prs" x="36" y="152" fill="#38BDF8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="19" font-weight="700">—</text>
+    <text id="stat-prs" x="36" y="152" fill="#38BDF8" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="19" font-weight="700">0</text>
 
     <rect x="226" y="112" width="190" height="50" rx="10" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.08" />
     <text x="238" y="130" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8">PUBLIC REPOS</text>
-    <text id="stat-repos" x="238" y="152" fill="#4ADE80" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="19" font-weight="700">7</text>
+    <text id="stat-repos" x="238" y="152" fill="#4ADE80" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="19" font-weight="700">5</text>
   </g>
 
   <!-- Language Distribution Bar -->

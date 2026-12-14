@@ -28,19 +28,19 @@
   <rect x="24" y="22" width="24" height="24" rx="7" fill="#F97316" fill-opacity="0.14" stroke="#F97316" stroke-opacity="0.38" />
   <path d="M32 30L29 34L32 38M40 30L43 34L40 38M37 29L35 39" stroke="#FDBA74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
 
-  <text id="proj-1-name" x="58" y="38" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">agent-shield</text>
+  <text id="proj-1-name" x="58" y="38" fill="#FAFAFA" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700">FactLens</text>
 
   <!-- Star & Link Pill -->
   <rect x="336" y="22" width="80" height="24" rx="12" fill="#FACC15" fill-opacity="0.08" stroke="#FACC15" stroke-opacity="0.26" />
   <text id="proj-1-stars" x="376" y="38" text-anchor="middle" fill="#FEF08A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">★ 0  ↗</text>
 
   <!-- Description -->
-  <text id="proj-1-desc-1" x="24" y="76" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">Scam Detection &amp; Intelligence Extraction system</text>
-  <text id="proj-1-desc-2" x="24" y="96" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">built with modular TypeScript agent pipelines.</text>
+  <text id="proj-1-desc-1" x="24" y="76" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5">Open-source project built on GitHub.</text>
+  <text id="proj-1-desc-2" x="24" y="96" fill="#A1A1AA" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5"></text>
 
   <!-- Footer Pills -->
   <circle cx="29" cy="133" r="4" fill="#F97316" />
-  <text id="proj-1-lang" x="41" y="137" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">TypeScript</text>
+  <text id="proj-1-lang" x="41" y="137" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">Jupyter Notebook</text>
 
   <rect x="262" y="120" width="72" height="24" rx="6" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.09" />
   <text x="298" y="136" text-anchor="middle" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">STAGE 1</text>
