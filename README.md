@@ -38,7 +38,12 @@
 
 <p align="center">
   <a href="https://github.com/Shivamsharma765/agent-shield"><img src="./assets/project-1.svg" width="49.2%" alt="agent-shield" /></a>
-  <a href="https://github.com/Shivamsharma765/AgentOS"><img src="./assets/project-2.svg" width="49.2%" alt="Fake-News-Detector" /></a>
+  <a href="https://github.com/Shivamsharma765/Fake-News-Detector"><img src="./assets/project-2.svg" width="49.2%" alt="Fake-News-Detector" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/v1dwt/AgentOS"><img src="./assets/project-3.svg" width="49.2%" alt="AgentOS" /></a>
+  <a href="https://github.com/aceraspire5121-debug/SevaSetu"><img src="./assets/project-4.svg" width="49.2%" alt="SevaSetu" /></a>
 </p>
 
 <p align="center">

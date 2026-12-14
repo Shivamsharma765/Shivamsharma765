@@ -17,6 +17,10 @@ STATS_SVG = ASSETS_DIR / "bento-stats.svg"
 ARCADE_SVG = ASSETS_DIR / "arcade-cabinet.svg"
 STREAK_SVG = ASSETS_DIR / "bento-streak.svg"
 PROJECT_SVGS = [ASSETS_DIR / "project-1.svg", ASSETS_DIR / "project-2.svg"]
+COLLAB_REPOS = [
+    ("v1dwt", "AgentOS", ASSETS_DIR / "project-3.svg", 3),
+    ("aceraspire5121-debug", "SevaSetu", ASSETS_DIR / "project-4.svg", 4),
+]
 
 LANG_LABELS = {
     "Jupyter Notebook": "Notebook",
@@ -79,6 +83,12 @@ query($login: String!) {
         }
       }
     }
+  }
+  agentos: repository(owner: "v1dwt", name: "AgentOS") {
+    stargazerCount
+  }
+  sevasetu: repository(owner: "aceraspire5121-debug", name: "SevaSetu") {
+    stargazerCount
   }
 }
 """
@@ -196,9 +206,9 @@ def compute_language_breakdown(repos: list[dict]) -> list[tuple[str, int, str]]:
 
 
 def select_featured_repos(username: str, pinned: list[dict], repos: list[dict]) -> list[dict]:
-    """Select top 2 repos, preferring pinned items and excluding the profile repo."""
+    """Select top 2 owned repos, preferring pinned items and excluding profile/AgentOS."""
     selected: list[dict] = []
-    seen: set[str] = {username.lower()}
+    seen: set[str] = {username.lower(), "agentos"}
 
     for repo in pinned:
         name = repo.get("name", "")
@@ -272,6 +282,10 @@ def fetch_github_data(username: str, token: str) -> dict:
         "streak": compute_streak_stats(all_days, commits),
         "languages": compute_language_breakdown(nodes),
         "top_repos": select_featured_repos(username, pinned, nodes),
+        "collab_stars": {
+            3: (data["data"].get("agentos") or {}).get("stargazerCount"),
+            4: (data["data"].get("sevasetu") or {}).get("stargazerCount"),
+        },
     }
 
 
@@ -441,6 +455,17 @@ def update_project_svgs(username: str, top_repos: list[dict]) -> None:
         README_PATH.write_text(readme, encoding="utf-8")
 
 
+def update_collab_svgs(collab_stars: dict[int, int | None]) -> None:
+    """Sync live star counts for collaborator project cards (project-3/4.svg)."""
+    for _, _, svg_path, num in COLLAB_REPOS:
+        stars = collab_stars.get(num)
+        if stars is None or not svg_path.exists():
+            continue
+        content = svg_path.read_text(encoding="utf-8")
+        content = update_element_text(content, f"proj-{num}-stars", f"★ {stars}  ↗", svg_path)
+        svg_path.write_text(content, encoding="utf-8")
+
+
 def main() -> None:
     token = os.environ.get("GITHUB_TOKEN")
     username = os.environ.get("GITHUB_USERNAME") or os.environ.get("GITHUB_REPOSITORY_OWNER")
@@ -452,6 +477,7 @@ def main() -> None:
     update_arcade_svg(data)
     update_streak_svg(data["streak"])
     update_project_svgs(username, data["top_repos"])
+    update_collab_svgs(data["collab_stars"])
     print(f"Synced arcade level, streak table, telemetry & projects for @{username}")
 
 

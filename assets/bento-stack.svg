@@ -64,10 +64,10 @@
       <text x="511" y="108" text-anchor="middle">GenAI / NLP</text>
 
       <rect x="328" y="124" width="114" height="28" rx="7" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.10" />
-      <text x="385" y="142" text-anchor="middle">FastAPI / Flask</text>
+      <text x="385" y="142" text-anchor="middle">FastAPI / Node</text>
 
       <rect x="452" y="124" width="118" height="28" rx="7" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.10" />
-      <text x="511" y="142" text-anchor="middle">React</text>
+      <text x="511" y="142" text-anchor="middle">MERN / React</text>
     </g>
   </g>
 

@@ -25,7 +25,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/bento-stats.svg assets/arcade-cabinet.svg assets/bento-streak.svg assets/project-1.svg assets/project-2.svg
+          git add README.md assets/bento-stats.svg assets/arcade-cabinet.svg assets/bento-streak.svg assets/project-1.svg assets/project-2.svg assets/project-3.svg assets/project-4.svg
           if ! git diff --staged --quiet; then
             git commit -m "chore: sync profile telemetry"
             git push
