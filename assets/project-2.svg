@@ -16,11 +16,45 @@
       <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.15" />
       <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
     </radialGradient>
+
+    <linearGradient id="cosmosAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF7ED" stop-opacity="1" />
+      <stop offset="30%" stop-color="#F97316" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="cosmosSky" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F0F9FF" stop-opacity="1" />
+      <stop offset="30%" stop-color="#38BDF8" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="cosmosGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FEFCE8" stop-opacity="1" />
+      <stop offset="30%" stop-color="#FACC15" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#FACC15" stop-opacity="0" />
+    </linearGradient>
   </defs>
 
   <g clip-path="url(#p2Clip)">
     <rect x="1" y="1" width="438" height="163" rx="16" fill="url(#p2Bg)" />
     <rect x="1" y="1" width="438" height="163" fill="url(#p2Glow)" />
+    <!-- Falling Stars & Sparkles -->
+    <g id="falling-stars">
+      <circle cx="283" cy="0" r="1.17" fill="#FFFFFF" opacity="0"><animateTransform attributeName="transform" type="translate" values="0,-19; 0,182" dur="4.3s" begin="0.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.85;0.75;0" keyTimes="0;0.15;0.85;1" dur="4.3s" begin="0.0s" repeatCount="indefinite" /></circle>
+      <circle cx="269" cy="0" r="1.12" fill="#BAE6FD" opacity="0"><animateTransform attributeName="transform" type="translate" values="0,-19; 0,175" dur="3.8s" begin="0.54s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.85;0.75;0" keyTimes="0;0.15;0.85;1" dur="3.8s" begin="0.54s" repeatCount="indefinite" /></circle>
+      <circle cx="414" cy="0" r="1.02" fill="#FDE68A" opacity="0"><animateTransform attributeName="transform" type="translate" values="0,-19; 0,184" dur="3.4s" begin="0.97s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.85;0.75;0" keyTimes="0;0.15;0.85;1" dur="3.4s" begin="0.97s" repeatCount="indefinite" /></circle>
+      <circle cx="392" cy="0" r="0.89" fill="#FDBA74" opacity="0"><animateTransform attributeName="transform" type="translate" values="0,-11; 0,178" dur="4.3s" begin="1.84s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.85;0.75;0" keyTimes="0;0.15;0.85;1" dur="4.3s" begin="1.84s" repeatCount="indefinite" /></circle>
+      <circle cx="62" cy="0" r="1.41" fill="#FFFFFF" opacity="0"><animateTransform attributeName="transform" type="translate" values="0,-9; 0,183" dur="5.5s" begin="3.14s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.85;0.75;0" keyTimes="0;0.15;0.85;1" dur="5.5s" begin="3.14s" repeatCount="indefinite" /></circle>
+      <circle cx="310" cy="0" r="1.03" fill="#BAE6FD" opacity="0"><animateTransform attributeName="transform" type="translate" values="0,-8; 0,188" dur="5.6s" begin="4.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.85;0.75;0" keyTimes="0;0.15;0.85;1" dur="5.6s" begin="4.0s" repeatCount="indefinite" /></circle>
+      <circle cx="220" cy="0" r="1.26" fill="#FDE68A" opacity="0"><animateTransform attributeName="transform" type="translate" values="0,-20; 0,189" dur="5.6s" begin="4.8s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.85;0.75;0" keyTimes="0;0.15;0.85;1" dur="5.6s" begin="4.8s" repeatCount="indefinite" /></circle>
+      <path d="M0,-3.2 L0.8,-0.8 L3.2,0 L0.8,0.8 L0,3.2 L-0.8,0.8 L-3.2,0 L-0.8,-0.8 Z" transform="translate(269,51)" fill="#BAE6FD"><animate attributeName="opacity" values="0.15;0.9;0.15" dur="3.0s" begin="0.0s" repeatCount="indefinite" /></path>
+      <path d="M0,-3.2 L0.8,-0.8 L3.2,0 L0.8,0.8 L0,3.2 L-0.8,0.8 L-3.2,0 L-0.8,-0.8 Z" transform="translate(49,91)" fill="#FDE68A"><animate attributeName="opacity" values="0.15;0.9;0.15" dur="3.3s" begin="0.7s" repeatCount="indefinite" /></path>
+      <path d="M0,-3.2 L0.8,-0.8 L3.2,0 L0.8,0.8 L0,3.2 L-0.8,0.8 L-3.2,0 L-0.8,-0.8 Z" transform="translate(261,64)" fill="#FDBA74"><animate attributeName="opacity" values="0.15;0.9;0.15" dur="2.4s" begin="1.4s" repeatCount="indefinite" /></path>
+    </g>
+    <!-- Diagonal Meteor Shower -->
+    <g id="cosmos-meteors">
+      <g opacity="0"><g transform="rotate(-32)"><line x1="0" y1="0" x2="65" y2="0" stroke="url(#cosmosAmber)" stroke-width="1.5" stroke-linecap="round" /><circle cx="0" cy="0" r="1.4" fill="#FFF7ED" /></g><animateTransform attributeName="transform" type="translate" values="227,-10; 29,113" dur="2.8s" begin="0.0s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.92;0.82;0" keyTimes="0;0.15;0.75;1" dur="2.8s" begin="0.0s" repeatCount="indefinite" /></g>
+      <g opacity="0"><g transform="rotate(-32)"><line x1="0" y1="0" x2="58" y2="0" stroke="url(#cosmosSky)" stroke-width="1.4" stroke-linecap="round" /><circle cx="0" cy="0" r="1.3" fill="#F0F9FF" /></g><animateTransform attributeName="transform" type="translate" values="457,44; 259,167" dur="3.2s" begin="0.85s" repeatCount="indefinite" /><animate attributeName="opacity" values="0;0.92;0.82;0" keyTimes="0;0.15;0.75;1" dur="3.2s" begin="0.85s" repeatCount="indefinite" /></g>
+    </g>
   </g>
   <rect x="1" y="1" width="438" height="163" rx="16" stroke="url(#p2Border)" stroke-width="1.2" />
 
