@@ -26,28 +26,28 @@
 
   <!-- Header -->
   <circle cx="28" cy="31" r="4" fill="#F97316" />
-  <text x="42" y="35" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.4">01 // CURRENT FOCUS</text>
+  <text x="42" y="35" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.4">01 // PLAYER PROFILE &amp; FOCUS</text>
   <line x1="24" y1="50" x2="416" y2="50" stroke="#FFFFFF" stroke-opacity="0.07" />
 
   <!-- Focus Rows -->
   <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
     <rect x="24" y="64" width="84" height="24" rx="6" fill="#F97316" fill-opacity="0.12" stroke="#F97316" stroke-opacity="0.32" />
     <text x="66" y="80" text-anchor="middle" fill="#FDBA74" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">BUILDING</text>
-    <text x="122" y="80" fill="#E4E4E7" font-size="13.5" font-weight="500">AI agents &amp; real-world apps</text>
+    <text x="122" y="80" fill="#E4E4E7" font-size="13.5" font-weight="500">Agentic AI, NLP &amp; FPGA systems</text>
 
     <rect x="24" y="100" width="84" height="24" rx="6" fill="#FACC15" fill-opacity="0.10" stroke="#FACC15" stroke-opacity="0.28" />
-    <text x="66" y="116" text-anchor="middle" fill="#FEF08A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">LEARNING</text>
-    <text x="122" y="116" fill="#E4E4E7" font-size="13.5" font-weight="500">Backend, Cloud &amp; System Design</text>
+    <text x="66" y="116" text-anchor="middle" fill="#FEF08A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">CERTIFIED</text>
+    <text x="122" y="116" fill="#E4E4E7" font-size="13.5" font-weight="500">Oracle Agentic AI &amp; AWS ML</text>
 
     <rect x="24" y="136" width="84" height="24" rx="6" fill="#38BDF8" fill-opacity="0.10" stroke="#38BDF8" stroke-opacity="0.28" />
-    <text x="66" y="152" text-anchor="middle" fill="#BAE6FD" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">ASK ME</text>
-    <text x="122" y="152" fill="#E4E4E7" font-size="13.5" font-weight="500">Python, C++, Git &amp; Web Dev</text>
+    <text x="66" y="152" text-anchor="middle" fill="#BAE6FD" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">BADGES</text>
+    <text x="122" y="152" fill="#E4E4E7" font-size="13.5" font-weight="500">CodeChef 100d • AI Buildathon</text>
   </g>
 
   <!-- Footer Metadata -->
   <line x1="24" y1="176" x2="416" y2="176" stroke="#FFFFFF" stroke-opacity="0.06" />
   <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#94A3B8">
-    <text x="24" y="196">MANTRA: Code. Learn. Build. Repeat.</text>
-    <text x="416" y="196" text-anchor="end">ECE</text>
+    <text x="24" y="196">ABES Engineering College ’28</text>
+    <text x="416" y="196" text-anchor="end">Ghaziabad, IN</text>
   </g>
 </svg>
