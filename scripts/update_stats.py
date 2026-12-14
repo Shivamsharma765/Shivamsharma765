@@ -18,6 +18,13 @@ ARCADE_SVG = ASSETS_DIR / "arcade-cabinet.svg"
 STREAK_SVG = ASSETS_DIR / "bento-streak.svg"
 PROJECT_SVGS = [ASSETS_DIR / "project-1.svg", ASSETS_DIR / "project-2.svg"]
 
+LANG_LABELS = {
+    "Jupyter Notebook": "Notebook",
+    "TypeScript": "TS",
+    "JavaScript": "JS",
+}
+LANG_COLORS = ["#FACC15", "#F97316", "#38BDF8", "#4ADE80"]
+
 QUERY = """
 query($login: String!) {
   user(login: $login) {
@@ -48,6 +55,14 @@ query($login: String!) {
         primaryLanguage {
           name
         }
+        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+          edges {
+            size
+            node {
+              name
+            }
+          }
+        }
       }
     }
     pullRequests {
@@ -69,16 +84,18 @@ query($login: String!) {
 """
 
 
-def format_short_date(iso_date: str) -> str:
-    """Format YYYY-MM-DD as 'Mon DD'."""
-    return date.fromisoformat(iso_date).strftime("%b %d")
+def format_short_date(iso_date: str, include_year: bool = False) -> str:
+    """Format YYYY-MM-DD as 'Mon DD' or 'Mon ''YY'."""
+    dt = date.fromisoformat(iso_date)
+    return dt.strftime("%b '%y") if include_year else dt.strftime("%b %d")
 
 
 def format_range(start_iso: str, end_iso: str) -> str:
-    """Format a start/end ISO date pair compactly."""
+    """Format a start/end ISO date pair compactly, disambiguating cross-year spans."""
     if start_iso == end_iso:
         return format_short_date(start_iso)
-    return f"{format_short_date(start_iso)} - {format_short_date(end_iso)}"
+    cross_year = start_iso[:4] != end_iso[:4]
+    return f"{format_short_date(start_iso, cross_year)} - {format_short_date(end_iso, cross_year)}"
 
 
 def wrap_description(desc: str | None) -> tuple[str, str]:
@@ -150,6 +167,34 @@ def compute_streak_stats(days: list[dict], total_contributions: int) -> dict[str
     }
 
 
+def compute_language_breakdown(repos: list[dict]) -> list[tuple[str, int, str]]:
+    """Aggregate language byte counts across non-fork repos into up to 4 buckets."""
+    totals: dict[str, int] = {}
+    for repo in repos:
+        for edge in (repo.get("languages") or {}).get("edges", []):
+            name = edge["node"]["name"]
+            totals[name] = totals.get(name, 0) + edge["size"]
+
+    total_bytes = sum(totals.values())
+    if total_bytes <= 0:
+        return [("Python", 100, LANG_COLORS[0])]
+
+    ordered = sorted(totals.items(), key=lambda kv: kv[1], reverse=True)
+    if len(ordered) > 4:
+        top3 = ordered[:3]
+        other_bytes = sum(sz for _, sz in ordered[3:])
+        buckets = top3 + [("Other", other_bytes)]
+    else:
+        buckets = ordered
+
+    result: list[tuple[str, int, str]] = []
+    for idx, (name, size) in enumerate(buckets):
+        pct = max(1, round((size / total_bytes) * 100))
+        label = LANG_LABELS.get(name, name)
+        result.append((label, pct, LANG_COLORS[idx % len(LANG_COLORS)]))
+    return result
+
+
 def select_featured_repos(username: str, pinned: list[dict], repos: list[dict]) -> list[dict]:
     """Select top 2 repos, preferring pinned items and excluding the profile repo."""
     selected: list[dict] = []
@@ -179,7 +224,7 @@ def select_featured_repos(username: str, pinned: list[dict], repos: list[dict]) 
 
 
 def fetch_github_data(username: str, token: str) -> dict:
-    """Fetch 1-year contributions, weekly totals, streaks, stars, PRs, and top repos."""
+    """Fetch 1-year contributions, weekly totals, streaks, languages, stars, PRs, and repos."""
     payload = json.dumps({"query": QUERY, "variables": {"login": username}}).encode("utf-8")
     req = urllib.request.Request(
         GRAPHQL_URL,
@@ -225,6 +270,7 @@ def fetch_github_data(username: str, token: str) -> dict:
         "repos": repo_count,
         "weekly_totals": weekly_totals,
         "streak": compute_streak_stats(all_days, commits),
+        "languages": compute_language_breakdown(nodes),
         "top_repos": select_featured_repos(username, pinned, nodes),
     }
 
@@ -297,7 +343,7 @@ def update_arcade_svg(data: dict) -> None:
 
 
 def update_stats_svg(data: dict) -> None:
-    """Update telemetry counters inside assets/bento-stats.svg."""
+    """Update telemetry counters and language breakdown inside assets/bento-stats.svg."""
     content = STATS_SVG.read_text(encoding="utf-8")
     mapping = {
         "stat-commits": f"{data['commits']:,}",
@@ -307,6 +353,46 @@ def update_stats_svg(data: dict) -> None:
     }
     for elem_id, value in mapping.items():
         content = update_element_text(content, elem_id, value, STATS_SVG)
+
+    langs = data["languages"]
+    total_pct = sum(pct for _, pct, _ in langs) or 100
+    bar_lines: list[str] = []
+    legend_lines: list[str] = []
+    cur_x = 24
+    max_x = 416
+    legend_step = 98
+
+    for idx, (label, pct, color) in enumerate(langs):
+        if idx == len(langs) - 1:
+            seg_w = max(4, max_x - cur_x)
+        else:
+            seg_w = max(6, int((pct / total_pct) * 392) - 2)
+        bar_lines.append(
+            f'    <rect x="{cur_x}" y="176" width="{seg_w}" height="6" fill="{color}" />'
+        )
+        cur_x = min(max_x, cur_x + seg_w + 2)
+
+        lx = 28 + idx * legend_step
+        legend_lines.append(f'    <circle cx="{lx}" cy="197" r="3" fill="{color}" />')
+        legend_lines.append(
+            f'    <text x="{lx + 8}" y="200">{html.escape(label)} {pct}%</text>'
+        )
+
+    bar_pattern = r'(<g\s+id="lang-bar"[^>]*>)([\s\S]*?)(</g>)'
+    content = re.sub(
+        bar_pattern,
+        r"\g<1>" + "\n" + "\n".join(bar_lines) + "\n  " + r"\g<3>",
+        content,
+        count=1,
+    )
+
+    legend_pattern = r'(<g\s+id="lang-legend"[^>]*>)([\s\S]*?)(</g>)'
+    content = re.sub(
+        legend_pattern,
+        r"\g<1>" + "\n" + "\n".join(legend_lines) + "\n  " + r"\g<3>",
+        content,
+        count=1,
+    )
     STATS_SVG.write_text(content, encoding="utf-8")
 
 

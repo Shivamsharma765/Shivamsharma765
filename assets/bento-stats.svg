@@ -50,29 +50,29 @@
 
     <rect x="226" y="112" width="190" height="50" rx="10" fill="#FFFFFF" fill-opacity="0.03" stroke="#FFFFFF" stroke-opacity="0.08" />
     <text x="238" y="130" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8">PUBLIC REPOS</text>
-    <text id="stat-repos" x="238" y="152" fill="#4ADE80" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="19" font-weight="700">5</text>
+    <text id="stat-repos" x="238" y="152" fill="#4ADE80" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="19" font-weight="700">6</text>
   </g>
 
   <!-- Language Distribution Bar -->
   <rect x="24" y="176" width="392" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.06" />
-  <g clip-path="url(#langBarClip)">
-    <rect x="24" y="176" width="176" height="6" fill="#38BDF8" />
-    <rect x="202" y="176" width="118" height="6" fill="#FACC15" />
-    <rect x="322" y="176" width="60" height="6" fill="#F97316" />
+  <g id="lang-bar" clip-path="url(#langBarClip)">
+    <rect x="24" y="176" width="176" height="6" fill="#FACC15" />
+    <rect x="202" y="176" width="118" height="6" fill="#F97316" />
+    <rect x="322" y="176" width="60" height="6" fill="#38BDF8" />
     <rect x="384" y="176" width="32" height="6" fill="#4ADE80" />
   </g>
 
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#A1A1AA">
-    <circle cx="28" cy="197" r="3" fill="#38BDF8" />
-    <text x="36" y="200">TS / JS</text>
+  <g id="lang-legend" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#A1A1AA">
+    <circle cx="28" cy="197" r="3" fill="#FACC15" />
+    <text x="36" y="200">Python 45%</text>
 
-    <circle cx="114" cy="197" r="3" fill="#FACC15" />
-    <text x="122" y="200">PYTHON</text>
+    <circle cx="132" cy="197" r="3" fill="#F97316" />
+    <text x="140" y="200">Notebook 30%</text>
 
-    <circle cx="200" cy="197" r="3" fill="#F97316" />
-    <text x="208" y="200">REACT</text>
+    <circle cx="244" cy="197" r="3" fill="#38BDF8" />
+    <text x="252" y="200">TS 16%</text>
 
-    <circle cx="286" cy="197" r="3" fill="#4ADE80" />
-    <text x="294" y="200">WEB</text>
+    <circle cx="332" cy="197" r="3" fill="#4ADE80" />
+    <text x="340" y="200">Other 9%</text>
   </g>
 </svg>
