@@ -10,7 +10,9 @@ import urllib.request
 from pathlib import Path
 
 GRAPHQL_URL = "https://api.github.com/graphql"
-ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+ASSETS_DIR = ROOT_DIR / "assets"
+README_PATH = ROOT_DIR / "README.md"
 STATS_SVG = ASSETS_DIR / "bento-stats.svg"
 ARCADE_SVG = ASSETS_DIR / "arcade-cabinet.svg"
 STREAK_SVG = ASSETS_DIR / "bento-streak.svg"
@@ -19,6 +21,18 @@ PROJECT_SVGS = [ASSETS_DIR / "project-1.svg", ASSETS_DIR / "project-2.svg"]
 QUERY = """
 query($login: String!) {
   user(login: $login) {
+    pinnedItems(first: 2, types: REPOSITORY) {
+      nodes {
+        ... on Repository {
+          name
+          description
+          stargazerCount
+          primaryLanguage {
+            name
+          }
+        }
+      }
+    }
     repositories(
       first: 100
       ownerAffiliations: OWNER
@@ -69,7 +83,7 @@ def format_range(start_iso: str, end_iso: str) -> str:
 
 def wrap_description(desc: str | None) -> tuple[str, str]:
     """Wrap repository description cleanly into two fixed-width SVG lines."""
-    clean = (desc or "Open-source project built on GitHub.").strip()
+    clean = (desc or "Explore source code and documentation on GitHub.").strip()
     lines = textwrap.wrap(clean, width=48)
     line1 = lines[0] if lines else ""
     line2 = lines[1] if len(lines) > 1 else ""
@@ -89,10 +103,9 @@ def compute_streak_stats(days: list[dict], total_contributions: int) -> dict[str
             "streak-current-range": "No recent streak",
             "streak-longest": "0d",
             "streak-longest-range": "No streak yet",
-            "streak-best-day": "Peak Day: 0",
+            "streak-best-day": "Peak: 0",
         }
 
-    # Longest streak
     best_len, best_start, best_end = 0, "", ""
     cur_len, cur_start = 0, ""
     for day in days:
@@ -107,7 +120,6 @@ def compute_streak_stats(days: list[dict], total_contributions: int) -> dict[str
         else:
             cur_len = 0
 
-    # Current streak (allow today to be 0 if yesterday was active)
     anchor = len(days) - 1
     if days[anchor]["contributionCount"] == 0 and anchor >= 1 and days[anchor - 1]["contributionCount"] > 0:
         anchor -= 1
@@ -138,6 +150,34 @@ def compute_streak_stats(days: list[dict], total_contributions: int) -> dict[str
     }
 
 
+def select_featured_repos(username: str, pinned: list[dict], repos: list[dict]) -> list[dict]:
+    """Select top 2 repos, preferring pinned items and excluding the profile repo."""
+    selected: list[dict] = []
+    seen: set[str] = {username.lower()}
+
+    for repo in pinned:
+        name = repo.get("name", "")
+        if name and name.lower() not in seen:
+            selected.append(repo)
+            seen.add(name.lower())
+
+    candidates = [r for r in repos if r.get("name", "").lower() not in seen]
+    candidates.sort(
+        key=lambda r: (
+            r.get("stargazerCount", 0),
+            1 if (r.get("description") or "").strip() else 0,
+            1 if r.get("primaryLanguage") else 0,
+        ),
+        reverse=True,
+    )
+    for repo in candidates:
+        if len(selected) >= 2:
+            break
+        selected.append(repo)
+
+    return selected[:2]
+
+
 def fetch_github_data(username: str, token: str) -> dict:
     """Fetch 1-year contributions, weekly totals, streaks, stars, PRs, and top repos."""
     payload = json.dumps({"query": QUERY, "variables": {"login": username}}).encode("utf-8")
@@ -160,6 +200,7 @@ def fetch_github_data(username: str, token: str) -> dict:
     user = data["data"]["user"]
     repos = user["repositories"]
     nodes = repos["nodes"]
+    pinned = [n for n in (user.get("pinnedItems") or {}).get("nodes", []) if n]
     stars = sum(node["stargazerCount"] for node in nodes)
     calendar = user["contributionsCollection"]["contributionCalendar"]
     commits = calendar["totalContributions"]
@@ -184,7 +225,7 @@ def fetch_github_data(username: str, token: str) -> dict:
         "repos": repo_count,
         "weekly_totals": weekly_totals,
         "streak": compute_streak_stats(all_days, commits),
-        "top_repos": nodes[:2],
+        "top_repos": select_featured_repos(username, pinned, nodes),
     }
 
 
@@ -277,19 +318,22 @@ def update_streak_svg(streak_data: dict[str, str]) -> None:
     STREAK_SVG.write_text(content, encoding="utf-8")
 
 
-def update_project_svgs(top_repos: list[dict]) -> None:
-    """Populate project-1.svg and project-2.svg from top public repositories."""
+def update_project_svgs(username: str, top_repos: list[dict]) -> None:
+    """Populate project-1.svg, project-2.svg, and matching README links."""
+    readme = README_PATH.read_text(encoding="utf-8") if README_PATH.exists() else ""
+
     for idx, svg_path in enumerate(PROJECT_SVGS):
         if idx >= len(top_repos):
             continue
         repo = top_repos[idx]
         num = idx + 1
-        name = repo["name"][:24] + ("..." if len(repo["name"]) > 24 else "")
+        raw_name = repo["name"]
+        display_name = raw_name[:24] + ("..." if len(raw_name) > 24 else "")
         desc1, desc2 = wrap_description(repo.get("description"))
         lang = (repo.get("primaryLanguage") or {}).get("name") or "Code"
 
         content = svg_path.read_text(encoding="utf-8")
-        content = update_element_text(content, f"proj-{num}-name", html.escape(name), svg_path)
+        content = update_element_text(content, f"proj-{num}-name", html.escape(display_name), svg_path)
         content = update_element_text(
             content, f"proj-{num}-stars", f"★ {repo['stargazerCount']}  ↗", svg_path
         )
@@ -297,6 +341,18 @@ def update_project_svgs(top_repos: list[dict]) -> None:
         content = update_element_text(content, f"proj-{num}-desc-2", desc2, svg_path)
         content = update_element_text(content, f"proj-{num}-lang", html.escape(lang), svg_path)
         svg_path.write_text(content, encoding="utf-8")
+
+        if readme:
+            link_pattern = rf'(<a\s+href=")[^"]*(">\s*<img\s+src="\./assets/project-{num}\.svg")'
+            readme = re.sub(
+                link_pattern,
+                rf'\g<1>https://github.com/{username}/{raw_name}\g<2>',
+                readme,
+                count=1,
+            )
+
+    if readme:
+        README_PATH.write_text(readme, encoding="utf-8")
 
 
 def main() -> None:
@@ -309,7 +365,7 @@ def main() -> None:
     update_stats_svg(data)
     update_arcade_svg(data)
     update_streak_svg(data["streak"])
-    update_project_svgs(data["top_repos"])
+    update_project_svgs(username, data["top_repos"])
     print(f"Synced arcade level, streak table, telemetry & projects for @{username}")
 
 

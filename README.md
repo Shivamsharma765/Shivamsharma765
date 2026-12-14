@@ -1,13 +1,9 @@
 <div align="center">
 
-<!-- RETRO-GLASS ARCADE CABINET (26-WEEK CONTRIBUTION LEVEL) -->
-<a href="https://github.com/Shivamsharma765">
-  <img src="./assets/arcade-cabinet.svg" width="100%" alt="Shivam Raj GitHub Arcade Cabinet" />
-</a>
-
-<sub>The level is my last 26 weeks of contributions; coins mark my busiest weeks.</sub>
-
-<br /><br />
+<!-- HERO BANNER -->
+<p align="center">
+  <img src="./assets/hero-banner.svg" width="100%" alt="Shivam Raj Profile Banner" />
+</p>
 
 <!-- SOCIAL & ACTION PILLS -->
 <p align="center">
@@ -25,11 +21,18 @@
   </a>
 </p>
 
-<!-- HERO & BENTO GRID -->
+<!-- RETRO-GLASS ARCADE CABINET (26-WEEK CONTRIBUTION LEVEL) -->
 <p align="center">
-  <img src="./assets/hero-banner.svg" width="100%" alt="Shivam Raj Profile Banner" />
+  <a href="https://github.com/Shivamsharma765">
+    <img src="./assets/arcade-cabinet.svg" width="100%" alt="Shivam Raj GitHub Arcade Cabinet" />
+  </a>
 </p>
 
+<sub>The level is my last 26 weeks of contributions; coins mark my busiest weeks.</sub>
+
+<br /><br />
+
+<!-- BENTO GRID -->
 <p align="center">
   <img src="./assets/bento-focus.svg" width="49.2%" alt="Current Focus" />
   <img src="./assets/bento-stats.svg" width="49.2%" alt="GitHub Telemetry" />
