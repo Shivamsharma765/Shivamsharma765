@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 530" width="100%" fill="none">
+  <defs>
+    <!-- Ambient Backlight -->
+    <radialGradient id="ambientCyan" cx="30%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ambientAmber" cx="50%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ambientViolet" cx="72%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Cabinet Materials -->
+    <linearGradient id="cabShell" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222638" />
+      <stop offset="50%" stop-color="#191C2B" />
+      <stop offset="100%" stop-color="#121420" />
+    </linearGradient>
+    <linearGradient id="deckGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D3248" />
+      <stop offset="100%" stop-color="#1E2233" />
+    </linearGradient>
+    <linearGradient id="cabRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.40" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0.45" />
+    </linearGradient>
+
+    <!-- Marquee Gradient -->
+    <linearGradient id="marqueeOrange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EA580C" />
+      <stop offset="50%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#FB923C" />
+    </linearGradient>
+
+    <!-- CRT Screen -->
+    <linearGradient id="crtBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070B1A" />
+      <stop offset="100%" stop-color="#0B1124" />
+    </linearGradient>
+    <clipPath id="crtClip">
+      <rect x="232" y="110" width="436" height="248" rx="10" />
+    </clipPath>
+    <pattern id="crtScanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="4" y2="2" stroke="#FFFFFF" stroke-opacity="0.025" stroke-width="1" />
+    </pattern>
+
+    <!-- Contribution Pillar Gradient -->
+    <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle Outer Glow Behind Cabinet -->
+  <rect x="0" y="0" width="900" height="530" fill="url(#ambientAmber)" />
+  <rect x="0" y="0" width="900" height="530" fill="url(#ambientCyan)" />
+  <rect x="0" y="0" width="900" height="530" fill="url(#ambientViolet)" />
+
+  <!-- Cabinet Top Hood & Main Body -->
+  <path d="M 218,22 L 682,22 L 704,88 L 704,376 L 196,376 L 196,88 Z" fill="url(#cabShell)" stroke="url(#cabRim)" stroke-width="1.5" />
+
+  <!-- Side T-Molding Accent Lines -->
+  <path d="M 218,22 L 196,88 L 196,376" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" />
+  <path d="M 682,22 L 704,88 L 704,376" stroke="#F97316" stroke-opacity="0.45" stroke-width="2" />
+
+  <!-- Illuminated Marquee Banner -->
+  <rect x="218" y="34" width="464" height="52" rx="8" fill="url(#marqueeOrange)" stroke="#FDBA74" stroke-opacity="0.65" stroke-width="1.4" />
+  <rect x="220" y="36" width="460" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.14" />
+
+  <!-- Marquee Cyber Emblem + Title -->
+  <g transform="translate(332, 60)">
+    <circle cx="0" cy="0" r="9" stroke="#1C1008" stroke-width="2.2" stroke-dasharray="14 6" />
+    <circle cx="0" cy="0" r="3" fill="#1C1008" />
+  </g>
+  <text x="462" y="69" text-anchor="middle" fill="#140B05" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="27" font-weight="900" letter-spacing="4">SHIVAM RAJ</text>
+
+  <!-- Outer CRT Bezel -->
+  <rect x="216" y="96" width="468" height="274" rx="14" fill="#0B0D14" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.5" />
+
+  <!-- CRT Screen Viewport -->
+  <g clip-path="url(#crtClip)">
+    <rect x="232" y="110" width="436" height="248" rx="10" fill="url(#crtBg)" />
+    <rect x="232" y="110" width="436" height="248" fill="url(#crtScanlines)" />
+
+    <!-- Twinkling Starfield -->
+    <g fill="#FFFFFF">
+      <circle cx="262" cy="148" r="1" opacity="0.55"><animate attributeName="opacity" values="0.2;0.85;0.2" dur="2.6s" repeatCount="indefinite" /></circle>
+      <circle cx="310" cy="172" r="1.2" opacity="0.4"><animate attributeName="opacity" values="0.7;0.15;0.7" dur="3.1s" repeatCount="indefinite" /></circle>
+      <circle cx="358" cy="142" r="0.9" opacity="0.6" />
+      <circle cx="404" cy="186" r="1.1" opacity="0.5"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.1s" repeatCount="indefinite" /></circle>
+      <circle cx="452" cy="154" r="1" opacity="0.45" />
+      <circle cx="496" cy="176" r="1.3" opacity="0.65"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="2.9s" repeatCount="indefinite" /></circle>
+      <circle cx="538" cy="146" r="1" opacity="0.5" />
+      <circle cx="584" cy="168" r="1.1" opacity="0.45"><animate attributeName="opacity" values="0.25;0.85;0.25" dur="2.4s" repeatCount="indefinite" /></circle>
+      <circle cx="628" cy="152" r="1" opacity="0.6" />
+      <circle cx="286" cy="212" r="1" opacity="0.35" />
+      <circle cx="430" cy="216" r="1" opacity="0.4" />
+      <circle cx="556" cy="204" r="1.2" opacity="0.5" />
+      <circle cx="644" cy="196" r="0.9" opacity="0.4" />
+    </g>
+
+    <!-- Screen HUD: Score + Tech Stack Icons -->
+    <text x="248" y="133" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="1.2">SCORE <tspan id="arcade-score" fill="#FDBA74">45</tspan></text>
+
+    <!-- Top-Right Stack Badges (React/JS, TS, Python) -->
+    <g transform="translate(568, 118)">
+      <!-- JS/React Accent -->
+      <circle cx="10" cy="10" r="8" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.2" />
+      <circle cx="10" cy="10" r="2.2" fill="#38BDF8" />
+      <!-- TS Badge -->
+      <rect x="26" y="2" width="16" height="16" rx="3" fill="#3178C6" />
+      <text x="34" y="13.5" text-anchor="middle" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8.5" font-weight="800">TS</text>
+      <!-- PY Badge -->
+      <rect x="48" y="2" width="16" height="16" rx="3" fill="#3776AB" />
+      <text x="56" y="13.5" text-anchor="middle" fill="#FFD43B" font-family="ui-sans-serif, system-ui, sans-serif" font-size="8.5" font-weight="800">PY</text>
+      <!-- Live Dot -->
+      <circle cx="76" cy="10" r="3" fill="#10B981">
+        <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite" />
+      </circle>
+    </g>
+
+    <!-- 26-Week Contribution Platformer Level -->
+    <!-- Baseline: y=354, 26 slots x=255..639 (step 15px, width 11px) -->
+    <g id="arcade-level">
+      <!-- Quiet floor markers -->
+      <rect x="255" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="270" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="285" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+
+      <!-- Week 4: Low-med -->
+      <rect x="300" y="302" width="11" height="52" rx="1.5" fill="url(#pillarGrad)" />
+      <rect x="300" y="302" width="11" height="4" rx="1" fill="#FDBA74" />
+
+      <!-- Week 5: Med-tall -->
+      <rect x="315" y="274" width="11" height="80" rx="1.5" fill="url(#pillarGrad)" />
+      <rect x="315" y="274" width="11" height="4" rx="1" fill="#FDBA74" />
+
+      <!-- Week 6: Tall + Coin -->
+      <rect x="330" y="246" width="11" height="108" rx="1.5" fill="url(#pillarGrad)" />
+      <rect x="330" y="246" width="11" height="4" rx="1" fill="#FDBA74" />
+      <g>
+        <rect x="333" y="224" width="5" height="9" rx="2" fill="#FACC15" />
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="1.4s" begin="0s" repeatCount="indefinite" />
+      </g>
+
+      <!-- Week 7: quiet -->
+      <rect x="345" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+
+      <!-- Week 8: Tall + Coin -->
+      <rect x="360" y="246" width="11" height="108" rx="1.5" fill="url(#pillarGrad)" />
+      <rect x="360" y="246" width="11" height="4" rx="1" fill="#FDBA74" />
+      <g>
+        <rect x="363" y="224" width="5" height="9" rx="2" fill="#FACC15" />
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="1.4s" begin="0.3s" repeatCount="indefinite" />
+      </g>
+
+      <!-- Weeks 9..19: quiet floor -->
+      <rect x="375" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="390" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="405" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="420" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="435" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="450" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="465" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="480" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="495" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="510" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="525" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+
+      <!-- Week 20: Tall + Coin -->
+      <rect x="540" y="246" width="11" height="108" rx="1.5" fill="url(#pillarGrad)" />
+      <rect x="540" y="246" width="11" height="4" rx="1" fill="#FDBA74" />
+      <g>
+        <rect x="543" y="224" width="5" height="9" rx="2" fill="#FACC15" />
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="1.4s" begin="0.6s" repeatCount="indefinite" />
+      </g>
+
+      <!-- Week 21: quiet -->
+      <rect x="555" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+
+      <!-- Week 22: Med -->
+      <rect x="570" y="290" width="11" height="64" rx="1.5" fill="url(#pillarGrad)" />
+      <rect x="570" y="290" width="11" height="4" rx="1" fill="#FDBA74" />
+
+      <!-- Week 23: Tall + Coin -->
+      <rect x="585" y="246" width="11" height="108" rx="1.5" fill="url(#pillarGrad)" />
+      <rect x="585" y="246" width="11" height="4" rx="1" fill="#FDBA74" />
+      <g>
+        <rect x="588" y="224" width="5" height="9" rx="2" fill="#FACC15" />
+        <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="1.4s" begin="0.9s" repeatCount="indefinite" />
+      </g>
+
+      <!-- Weeks 24..26: quiet -->
+      <rect x="600" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="615" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="630" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+    </g>
+
+    <!-- Animated 8-Bit Runner Jumping Across Contribution Pillars -->
+    <g>
+      <animateTransform
+        attributeName="transform"
+        type="translate"
+        values="258,334; 300,286; 330,230; 360,230; 450,334; 540,230; 585,230; 630,334; 585,230; 540,230; 360,230; 330,230; 258,334"
+        dur="9s"
+        repeatCount="indefinite"
+      />
+      <!-- Pixel Hero Sprite (10x16) -->
+      <rect x="1" y="0" width="8" height="7" rx="1.5" fill="#FAFAFA" />
+      <rect x="2" y="2" width="2" height="2" fill="#09090B" />
+      <rect x="6" y="2" width="2" height="2" fill="#09090B" />
+      <rect x="0" y="7" width="10" height="5" rx="1" fill="#38BDF8" />
+      <rect x="1" y="12" width="3" height="4" fill="#FAFAFA" />
+      <rect x="6" y="12" width="3" height="4" fill="#FAFAFA" />
+    </g>
+
+    <!-- Subtle CRT Glass Sheen -->
+    <polygon points="232,110 420,110 280,358 232,358" fill="#FFFFFF" fill-opacity="0.03" />
+  </g>
+  <rect x="232" y="110" width="436" height="248" rx="10" stroke="#000000" stroke-width="2" />
+
+  <!-- Angled Arcade Control Deck -->
+  <path d="M 196,376 L 704,376 L 746,438 L 154,438 Z" fill="url(#deckGrad)" stroke="url(#cabRim)" stroke-width="1.3" />
+
+  <!-- Left Joystick -->
+  <g>
+    <ellipse cx="272" cy="414" rx="18" ry="8" fill="#0B0D14" stroke="#FFFFFF" stroke-opacity="0.16" />
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-11 272 414; 11 272 414; -11 272 414" dur="2.6s" repeatCount="indefinite" />
+      <rect x="269" y="388" width="6" height="26" rx="2" fill="#94A3B8" />
+      <circle cx="272" cy="383" r="10" fill="#EF4444" />
+      <circle cx="269" cy="379" r="3" fill="#FCA5A5" />
+    </g>
+  </g>
+
+  <!-- Center P1 + Cyber Avatar Badge -->
+  <g>
+    <text x="412" y="413" text-anchor="end" fill="#F97316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="800">P1</text>
+    <rect x="424" y="385" width="46" height="44" rx="6" fill="#0B0D14" stroke="#F97316" stroke-width="2" />
+    <!-- Vector SR Cyber Avatar -->
+    <rect x="429" y="390" width="36" height="34" rx="3" fill="#131B2E" />
+    <circle cx="447" cy="402" r="6" fill="#38BDF8" />
+    <path d="M435 421 C435 413 459 413 459 421 Z" fill="#A855F7" />
+    <text x="447" y="422" text-anchor="middle" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" font-weight="800">SR</text>
+  </g>
+
+  <!-- Right Arcade Buttons (Amber, Emerald, Cyan) -->
+  <g>
+    <circle cx="536" cy="407" r="13" fill="#EAB308" stroke="#FEF08A" stroke-opacity="0.5" stroke-width="1.5">
+      <animate attributeName="opacity" values="0.75;1;0.75" dur="1.5s" begin="0s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="576" cy="407" r="13" fill="#22C55E" stroke="#BBF7D0" stroke-opacity="0.5" stroke-width="1.5">
+      <animate attributeName="opacity" values="0.75;1;0.75" dur="1.5s" begin="0.5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="616" cy="407" r="13" fill="#38BDF8" stroke="#BAE6FD" stroke-opacity="0.5" stroke-width="1.5">
+      <animate attributeName="opacity" values="0.75;1;0.75" dur="1.5s" begin="1s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Lower Cabinet Base -->
+  <rect x="174" y="438" width="552" height="72" rx="6" fill="#141724" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.2" />
+  <rect x="424" y="454" width="52" height="28" rx="5" fill="#090A10" stroke="#F97316" stroke-opacity="0.35" />
+  <text x="450" y="472" text-anchor="middle" fill="#FDBA74" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">25¢</text>
+  <text x="450" y="498" text-anchor="middle" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1">github.com/Shivamsharma765</text>
+</svg>

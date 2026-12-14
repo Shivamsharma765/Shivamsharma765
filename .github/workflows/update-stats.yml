@@ -1,0 +1,32 @@
+name: Update Profile Telemetry
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update telemetry SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python3 scripts/update_stats.py
+
+      - name: Commit updated stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/bento-stats.svg assets/arcade-cabinet.svg assets/bento-streak.svg assets/project-1.svg assets/project-2.svg
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sync profile telemetry"
+            git push
+          fi

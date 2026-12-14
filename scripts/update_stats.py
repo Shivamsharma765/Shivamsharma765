@@ -1,0 +1,317 @@
+"""Sync live GitHub telemetry, 26-week arcade level, streak table, and top 2 repos."""
+
+from datetime import date
+import html
+import json
+import os
+import re
+import textwrap
+import urllib.request
+from pathlib import Path
+
+GRAPHQL_URL = "https://api.github.com/graphql"
+ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+STATS_SVG = ASSETS_DIR / "bento-stats.svg"
+ARCADE_SVG = ASSETS_DIR / "arcade-cabinet.svg"
+STREAK_SVG = ASSETS_DIR / "bento-streak.svg"
+PROJECT_SVGS = [ASSETS_DIR / "project-1.svg", ASSETS_DIR / "project-2.svg"]
+
+QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    repositories(
+      first: 100
+      ownerAffiliations: OWNER
+      isFork: false
+      privacy: PUBLIC
+      orderBy: {field: STARGAZERS, direction: DESC}
+    ) {
+      totalCount
+      nodes {
+        name
+        description
+        stargazerCount
+        primaryLanguage {
+          name
+        }
+      }
+    }
+    pullRequests {
+      totalCount
+    }
+    contributionsCollection {
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
+
+def format_short_date(iso_date: str) -> str:
+    """Format YYYY-MM-DD as 'Mon DD'."""
+    return date.fromisoformat(iso_date).strftime("%b %d")
+
+
+def format_range(start_iso: str, end_iso: str) -> str:
+    """Format a start/end ISO date pair compactly."""
+    if start_iso == end_iso:
+        return format_short_date(start_iso)
+    return f"{format_short_date(start_iso)} - {format_short_date(end_iso)}"
+
+
+def wrap_description(desc: str | None) -> tuple[str, str]:
+    """Wrap repository description cleanly into two fixed-width SVG lines."""
+    clean = (desc or "Open-source project built on GitHub.").strip()
+    lines = textwrap.wrap(clean, width=48)
+    line1 = lines[0] if lines else ""
+    line2 = lines[1] if len(lines) > 1 else ""
+    if len(lines) > 2:
+        line2 = line2[:45].rstrip() + "..."
+    return html.escape(line1), html.escape(line2)
+
+
+def compute_streak_stats(days: list[dict], total_contributions: int) -> dict[str, str]:
+    """Compute current streak, longest streak, active days, and peak day."""
+    if not days:
+        return {
+            "streak-total": f"{total_contributions:,}",
+            "streak-total-range": "Last 365 Days",
+            "streak-active-days": "0 Active Days",
+            "streak-current": "0d",
+            "streak-current-range": "No recent streak",
+            "streak-longest": "0d",
+            "streak-longest-range": "No streak yet",
+            "streak-best-day": "Peak Day: 0",
+        }
+
+    # Longest streak
+    best_len, best_start, best_end = 0, "", ""
+    cur_len, cur_start = 0, ""
+    for day in days:
+        if day["contributionCount"] > 0:
+            if cur_len == 0:
+                cur_start = day["date"]
+            cur_len += 1
+            if cur_len >= best_len:
+                best_len = cur_len
+                best_start = cur_start
+                best_end = day["date"]
+        else:
+            cur_len = 0
+
+    # Current streak (allow today to be 0 if yesterday was active)
+    anchor = len(days) - 1
+    if days[anchor]["contributionCount"] == 0 and anchor >= 1 and days[anchor - 1]["contributionCount"] > 0:
+        anchor -= 1
+
+    active_len = 0
+    active_end = days[anchor]["date"]
+    active_start = active_end
+    idx = anchor
+    while idx >= 0 and days[idx]["contributionCount"] > 0:
+        active_len += 1
+        active_start = days[idx]["date"]
+        idx -= 1
+
+    active_days = sum(1 for d in days if d["contributionCount"] > 0)
+    peak_day = max(days, key=lambda d: d["contributionCount"])
+    peak_count = peak_day["contributionCount"]
+    unit = "commit" if peak_count == 1 else "commits"
+
+    return {
+        "streak-total": f"{total_contributions:,}",
+        "streak-total-range": format_range(days[0]["date"], days[-1]["date"]),
+        "streak-active-days": f"{active_days} Active Days",
+        "streak-current": f"{active_len}d",
+        "streak-current-range": format_range(active_start, active_end) if active_len > 0 else "No active streak",
+        "streak-longest": f"{best_len}d",
+        "streak-longest-range": format_range(best_start, best_end) if best_len > 0 else "No streak yet",
+        "streak-best-day": f"Peak: {peak_count} {unit}",
+    }
+
+
+def fetch_github_data(username: str, token: str) -> dict:
+    """Fetch 1-year contributions, weekly totals, streaks, stars, PRs, and top repos."""
+    payload = json.dumps({"query": QUERY, "variables": {"login": username}}).encode("utf-8")
+    req = urllib.request.Request(
+        GRAPHQL_URL,
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": "github-profile-ui-sync",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    if "errors" in data:
+        raise RuntimeError(f"GitHub GraphQL error: {data['errors']}")
+
+    user = data["data"]["user"]
+    repos = user["repositories"]
+    nodes = repos["nodes"]
+    stars = sum(node["stargazerCount"] for node in nodes)
+    calendar = user["contributionsCollection"]["contributionCalendar"]
+    commits = calendar["totalContributions"]
+    prs = user["pullRequests"]["totalCount"]
+    repo_count = repos["totalCount"]
+
+    all_weeks = calendar["weeks"]
+    all_days = [day for week in all_weeks for day in week["contributionDays"]]
+
+    recent_weeks = all_weeks[-26:]
+    weekly_totals = [
+        sum(day["contributionCount"] for day in week["contributionDays"])
+        for week in recent_weeks
+    ]
+    while len(weekly_totals) < 26:
+        weekly_totals.insert(0, 0)
+
+    return {
+        "commits": commits,
+        "stars": stars,
+        "prs": prs,
+        "repos": repo_count,
+        "weekly_totals": weekly_totals,
+        "streak": compute_streak_stats(all_days, commits),
+        "top_repos": nodes[:2],
+    }
+
+
+def build_arcade_level_markup(weekly_totals: list[int]) -> str:
+    """Render 26 contribution columns with gold coins marking the busiest weeks."""
+    max_week = max(weekly_totals) if any(weekly_totals) else 1
+    coin_threshold = max(1, int(max_week * 0.7))
+    baseline_y = 354
+    max_height = 108
+    lines: list[str] = []
+
+    for idx, total in enumerate(weekly_totals):
+        x = 255 + idx * 15
+        if total <= 0:
+            lines.append(
+                f'      <rect x="{x}" y="350" width="11" height="4" rx="1" fill="#1E293B" />'
+            )
+            continue
+
+        height = max(24, int((total / max_week) * max_height))
+        y = baseline_y - height
+        lines.append(
+            f'      <rect x="{x}" y="{y}" width="11" height="{height}" rx="1.5" fill="url(#pillarGrad)" />'
+        )
+        lines.append(
+            f'      <rect x="{x}" y="{y}" width="11" height="4" rx="1" fill="#FDBA74" />'
+        )
+        if total >= coin_threshold:
+            coin_y = y - 22
+            delay = round((idx % 4) * 0.3, 1)
+            lines.append("      <g>")
+            lines.append(
+                f'        <rect x="{x + 3}" y="{coin_y}" width="5" height="9" rx="2" fill="#FACC15" />'
+            )
+            lines.append(
+                f'        <animateTransform attributeName="transform" type="translate" '
+                f'values="0,0; 0,-5; 0,0" dur="1.4s" begin="{delay}s" repeatCount="indefinite" />'
+            )
+            lines.append("      </g>")
+
+    return "\n".join(lines)
+
+
+def update_element_text(content: str, elem_id: str, value: str, svg_path: Path) -> str:
+    """Replace inner text of a <text> or <tspan> element matching id."""
+    pattern = rf'(<(?:text|tspan)[^>]*\bid="{re.escape(elem_id)}"[^>]*>)([^<]*)(</(?:text|tspan)>)'
+    updated, count = re.subn(pattern, rf"\g<1>{value}\g<3>", content, count=1)
+    if count == 0:
+        raise ValueError(f"Could not find element id='{elem_id}' in {svg_path}")
+    return updated
+
+
+def update_arcade_svg(data: dict) -> None:
+    """Update SCORE and the 26-week level inside assets/arcade-cabinet.svg."""
+    content = ARCADE_SVG.read_text(encoding="utf-8")
+    content = update_element_text(content, "arcade-score", f"{data['commits']:,}", ARCADE_SVG)
+
+    level_markup = build_arcade_level_markup(data["weekly_totals"])
+    level_pattern = r'(<g\s+id="arcade-level">)([\s\S]*?)(</g>\s*\n\s*<!-- Animated 8-Bit Runner)'
+    updated, count = re.subn(
+        level_pattern,
+        rf"\g<1>\n{level_markup}\n    \g<3>",
+        content,
+        count=1,
+    )
+    if count == 0:
+        raise ValueError(f"Could not find <g id='arcade-level'> block in {ARCADE_SVG}")
+    ARCADE_SVG.write_text(updated, encoding="utf-8")
+
+
+def update_stats_svg(data: dict) -> None:
+    """Update telemetry counters inside assets/bento-stats.svg."""
+    content = STATS_SVG.read_text(encoding="utf-8")
+    mapping = {
+        "stat-commits": f"{data['commits']:,}",
+        "stat-stars": f"{data['stars']:,}",
+        "stat-prs": f"{data['prs']:,}",
+        "stat-repos": f"{data['repos']:,}",
+    }
+    for elem_id, value in mapping.items():
+        content = update_element_text(content, elem_id, value, STATS_SVG)
+    STATS_SVG.write_text(content, encoding="utf-8")
+
+
+def update_streak_svg(streak_data: dict[str, str]) -> None:
+    """Update streak counters and date ranges inside assets/bento-streak.svg."""
+    content = STREAK_SVG.read_text(encoding="utf-8")
+    for elem_id, value in streak_data.items():
+        content = update_element_text(content, elem_id, html.escape(value), STREAK_SVG)
+    STREAK_SVG.write_text(content, encoding="utf-8")
+
+
+def update_project_svgs(top_repos: list[dict]) -> None:
+    """Populate project-1.svg and project-2.svg from top public repositories."""
+    for idx, svg_path in enumerate(PROJECT_SVGS):
+        if idx >= len(top_repos):
+            continue
+        repo = top_repos[idx]
+        num = idx + 1
+        name = repo["name"][:24] + ("..." if len(repo["name"]) > 24 else "")
+        desc1, desc2 = wrap_description(repo.get("description"))
+        lang = (repo.get("primaryLanguage") or {}).get("name") or "Code"
+
+        content = svg_path.read_text(encoding="utf-8")
+        content = update_element_text(content, f"proj-{num}-name", html.escape(name), svg_path)
+        content = update_element_text(
+            content, f"proj-{num}-stars", f"★ {repo['stargazerCount']}  ↗", svg_path
+        )
+        content = update_element_text(content, f"proj-{num}-desc-1", desc1, svg_path)
+        content = update_element_text(content, f"proj-{num}-desc-2", desc2, svg_path)
+        content = update_element_text(content, f"proj-{num}-lang", html.escape(lang), svg_path)
+        svg_path.write_text(content, encoding="utf-8")
+
+
+def main() -> None:
+    token = os.environ.get("GITHUB_TOKEN")
+    username = os.environ.get("GITHUB_USERNAME") or os.environ.get("GITHUB_REPOSITORY_OWNER")
+    if not token or not username:
+        raise SystemExit("GITHUB_TOKEN and GITHUB_USERNAME environment variables are required.")
+
+    data = fetch_github_data(username, token)
+    update_stats_svg(data)
+    update_arcade_svg(data)
+    update_streak_svg(data["streak"])
+    update_project_svgs(data["top_repos"])
+    print(f"Synced arcade level, streak table, telemetry & projects for @{username}")
+
+
+if __name__ == "__main__":
+    main()
