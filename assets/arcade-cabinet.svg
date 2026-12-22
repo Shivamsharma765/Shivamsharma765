@@ -222,7 +222,7 @@
     </g>
 
     <!-- Screen HUD: Score + Tech Stack Icons -->
-    <text x="248" y="133" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="1.2">SCORE <tspan id="arcade-score" fill="#FDBA74">45</tspan></text>
+    <text x="248" y="133" fill="#FAFAFA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="1.2">SCORE <tspan id="arcade-score" fill="#FDBA74">47</tspan></text>
 
     <!-- Top-Right Stack Badges (React/JS, TS, Python) -->
     <g transform="translate(568, 118)">
@@ -296,7 +296,8 @@
         <rect x="618" y="224" width="5" height="9" rx="2" fill="#FACC15" />
         <animateTransform attributeName="transform" type="translate" values="0,0; 0,-5; 0,0" dur="1.4s" begin="0.0s" repeatCount="indefinite" />
       </g>
-      <rect x="630" y="350" width="11" height="4" rx="1" fill="#1E293B" />
+      <rect x="630" y="327" width="11" height="27" rx="1.5" fill="url(#pillarGrad)" />
+      <rect x="630" y="327" width="11" height="4" rx="1" fill="#FDBA74" />
     </g>
 
     <!-- Animated 8-Bit Runner Jumping Across Contribution Pillars -->
