@@ -100,9 +100,9 @@
       <animate attributeName="fill" values="#F97316;#FACC15;#F97316" dur="1.8s" repeatCount="indefinite" />
     </path>
 
-    <text id="streak-current" x="450" y="94" text-anchor="middle" fill="#FDBA74" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="19" font-weight="800">2d</text>
+    <text id="streak-current" x="450" y="94" text-anchor="middle" fill="#FDBA74" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="19" font-weight="800">0d</text>
     <text x="450" y="131" text-anchor="middle" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1">CURRENT STREAK</text>
-    <text id="streak-current-range" x="450" y="149" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">Dec 21 - Dec 22</text>
+    <text id="streak-current-range" x="450" y="149" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">No active streak</text>
   </g>
 
   <!-- Column 3: Longest Streak -->
