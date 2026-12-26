@@ -38,7 +38,7 @@
 
 <p align="center">
   <a href="https://github.com/Shivamsharma765/agent-shield"><img src="./assets/project-1.svg" width="49.2%" alt="agent-shield" /></a>
-  <a href="https://github.com/Shivamsharma765/FactLens"><img src="./assets/project-2.svg" width="49.2%" alt="Fake-News-Detector" /></a>
+  <a href="https://github.com/Shivamsharma765/zippto-nightowl-intelligence"><img src="./assets/project-2.svg" width="49.2%" alt="Fake-News-Detector" /></a>
 </p>
 
 <p align="center">
